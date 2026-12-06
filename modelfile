@@ -1,7 +1,7 @@
 FROM hf.co/unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS
 
 # Оптимальный контекст под 12 ГБ VRAM (RTX 3060) и параметры для точных рассуждений
-PARAMETER num_ctx 12288
+PARAMETER num_ctx 8144
 PARAMETER temperature 0.6
 PARAMETER top_p 0.95
 PARAMETER top_k 20
