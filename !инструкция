@@ -7,8 +7,6 @@ ollama pull glm-ocr:q8_0
 
 В C:\AI\qwen перемещаем modelfile
 
-ollama create ege-math -f C:\AI\EGE\Modelfile
-
 Для красивой веб панели:
 качаем питон 3.12 (https://www.python.org/downloads/release/python-3120/) и копируем его в папку C:\AI\EGE
 py install 3.12
