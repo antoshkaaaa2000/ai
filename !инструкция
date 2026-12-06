@@ -2,10 +2,10 @@
 В терминале windows:
 
 ollama run hf.co/unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS
-mkdir C:\AI\EGE
+mkdir C:\AI\qwen
 ollama pull glm-ocr:q8_0
 
-В C:\AI\EGE перемещаем modelfile
+В C:\AI\qwen перемещаем modelfile
 
 ollama create ege-math -f C:\AI\EGE\Modelfile
 
