@@ -114,3 +114,9 @@ class Pipe:
 
 
 	• Нажмите «Сохранить» (Save) и включите его.
+
+Переменные powershell:
+[Environment]::SetEnvironmentVariable("OLLAMA_FLASH_ATTENTION", "1", "User")
+[Environment]::SetEnvironmentVariable("OLLAMA_KV_CACHE_TYPE", "q8_0", "User")
+[Environment]::SetEnvironmentVariable("OLLAMA_MAX_LOADED_MODELS", "1", "User")
+
