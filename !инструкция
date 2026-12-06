@@ -1,7 +1,9 @@
 Качаем ollama
 В терминале windows:
 
+ollama run hf.co/unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS
 mkdir C:\AI\qwen
+
 В C:\AI\qwen перемещаем modelfile
 
 Для красивой веб панели:
@@ -17,11 +19,10 @@ py -3.12 -m venv C:\AI\open-webui
 
 в браузере открываем http://localhost:8080
 
-cd C:\AI\qwen
-ollama create qwen-new -f Modelfile
+cd C:\AI\gemma 
+ollama create gemma-new -f Modelfile
 
 Переменные в powershell от имени админа:
 [Environment]::SetEnvironmentVariable("OLLAMA_FLASH_ATTENTION", "1", "User")
 [Environment]::SetEnvironmentVariable("OLLAMA_KV_CACHE_TYPE", "q8_0", "User")
 [Environment]::SetEnvironmentVariable("OLLAMA_MAX_LOADED_MODELS", "1", "User")
-
