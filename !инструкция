@@ -1,7 +1,7 @@
 Качаем ollama
 В терминале windows:
 
-ollama pull qwen3.5:9b
+ollama run hf.co/unsloth/Qwen3.8-27B-GGUF:UD-IQ3_XXS
 mkdir C:\AI\EGE
 ollama pull glm-ocr:q8_0
 
@@ -22,17 +22,4 @@ py -3.12 -m venv C:\AI\open-webui
 
 в браузере открываем http://localhost:8080
 
-Настройки для обеих моделей в OpenWEB:
-Параметр	Значение
-num_ctx	13000
-max_tokens	4096
-Temperature для assistant	0.7
-Temperature для ege-math	0.2
-
-ollama create assistant -f C:\AI\Assistant\Modelfile
-ollama create ege-math -f C:\AI\EGE\Modelfile
-
-
-
-
-https://chatgpt.com/c/6af87415-25f8-83eb-a7b9-a2dfda898ed1
+ollama create qwen-new -f Modelfile
