@@ -23,3 +23,95 @@ py -3.12 -m venv C:\AI\open-webui
 в браузере открываем http://localhost:8080
 
 ollama create qwen-new -f Modelfile
+
+Добавляем GLM Vision в OpenWebUi:
+
+1. Откройте меню профиля: посмотрите в самый левый нижний угол экрана (на скриншоте там написано ваше имя «Антон»). Нажмите на него.
+2. Перейдите в админку: в открывшемся меню выберите «Панель администратора» (Admin Panel).
+3. Откройте вкладку функций: в верхнем меню Панели администратора нажмите на вкладку «Функции» (Functions).
+4. Создайте новую функцию: в правом верхнем углу нажмите кнопку «+» (или «Создать функцию»).
+5. Вставьте код:
+	• В поле Имя (Name) впишите, например: EGE Vision Solver
+	• В поле ID (если попросит) впишите: ege_vision_solver
+	• Удалите стандартный шаблон кода из большого редактора и вставьте туда код:
+
+import requests
+from pydantic import BaseModel, Field
+
+
+class Pipe:
+
+    class Valves(BaseModel):
+        OLLAMA_URL: str = Field(default="http://localhost:11434")
+        OCR_MODEL: str = Field(default="glm-ocr:q8_0")
+        SOLVER_MODEL: str = Field(default="qwen-new")
+
+    def __init__(self):
+        self.valves = self.Valves()
+
+    def pipe(self, body: dict):
+        messages = body.get("messages", [])
+        last_msg = messages[-1]
+
+        # Проверяем, прикреплено ли изображение в последнем сообщении
+        if isinstance(last_msg.get("content"), list):
+            text_part = ""
+            images = []
+            for item in last_msg["content"]:
+                if item.get("type") == "text":
+                    text_part += item.get("text", "")
+                elif item.get("type") == "image_url":
+                    url = item["image_url"]["url"]
+                    if "," in url:
+                        images.append(url.split(",", 1)[1])
+
+            if images:
+                # Шаг 1: Распознаём текст, код, таблицы и формулы через glm-ocr
+                ocr_resp = requests.post(
+                    f"{self.valves.OLLAMA_URL}/api/chat",
+                    json={
+                        "model": self.valves.OCR_MODEL,
+                        "messages": [{
+                            "role": "user",
+                            "content": (
+                                "Распознай весь текст, код, таблицы и формулы"
+                                " (в LaTeX) с изображения максимально точно."
+                                " Если на картинке схема или график, кратко"
+                                " опиши их структуру."
+                            ),
+                            "images": images,
+                        }],
+                        "stream": False,
+                    },
+                )
+                ocr_text = ocr_resp.json()["message"]["content"]
+
+                # Передаём распознанное содержимое в qwen-new вместе с запросом пользователя
+                user_prompt = (
+                    text_part.strip()
+                    or "Проанализируй содержимое с изображения и помоги с"
+                    " задачей."
+                )
+                last_msg["content"] = (
+                    f"Содержимое с изображения:\n{ocr_text}\n\nЗапрос"
+                    f" пользователя: {user_prompt}"
+                )
+
+        # Шаг 2: Отправляем запрос в qwen-new и возвращаем потоковый ответ
+        response = requests.post(
+            f"{self.valves.OLLAMA_URL}/api/chat",
+            json={
+                "model": self.valves.SOLVER_MODEL,
+                "messages": messages,
+                "stream": True,
+            },
+            stream=True,
+        )
+
+        for line in response.iter_lines():
+            if line:
+                yield line.decode("utf-8") + "\n"
+
+
+	• Нажмите «Сохранить» (Save).
+6. Включите функцию: после сохранения вы вернётесь к списку функций — обязательно переведите ползунок (переключатель) справа от EGE Vision Solver в активное положение (синий/зелёный цвет).
