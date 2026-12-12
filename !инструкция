@@ -1,7 +1,7 @@
 Качаем ollama
 В терминале windows:
 
-mkdir C:\AI\gemma
+mkdir C:\AI\qwen
 mkdir C:\AI\open-webui
 
 В C:\AI\gemma перемещаем modelfile
@@ -19,7 +19,7 @@ py -3.12 -m venv C:\AI\open-webui
 
 в браузере открываем http://localhost:8080
 
-cd C:\AI\gemma 
+cd C:\AI\qwen
 ollama create gemma-new -f Modelfile
 
 Переменные в powershell от имени админа:
